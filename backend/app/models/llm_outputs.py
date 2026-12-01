@@ -22,9 +22,16 @@ class NodeSummaryOutput(BaseModel):
             raise ValueError("Summary cannot be empty")
         return v.strip()
 
-    @field_validator("key_points")
+    @field_validator("key_points", mode="before")
     @classmethod
-    def key_points_unique(cls, v: List[str]) -> List[str]:
+    def key_points_unique(cls, v) -> List[str]:
+        """Normalize key_points: filter out None values, strip whitespace, deduplicate."""
+        if v is None:
+            return []
+        if isinstance(v, list):
+            v = [item for item in v if item is not None]
+        else:
+            v = [v] if v else []
         seen = set()
         result = []
         for point in v:
