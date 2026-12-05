@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.1 — work-in-progress checkpoint
+
+### Added
+- httpx-based real LLM call in `backend/app/services/chat.py` when `LLM_API_KEY` is configured
+- Falls back to mock response on failure (connection error, non-200 response)
+- Usage tracking preserved: `complete=1` on success, `complete=-1` on fallback
+- Mock mode (no `LLM_API_KEY`) continues to work unchanged
+- Targeted tests added: `backend/tests/test_chat.py` (8 tests)
+
 ## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -44,6 +57,7 @@ Partial code published for continued development. Known issues: STATUS.md.
 - Pydantic validation models for LLM JSON outputs (NodeSummaryOutput, NodeStructureOutput, DocumentAnalysisOutput, ChatResponseOutput)
 - Validation utilities: `validate_llm_json_output()` and `safe_parse_llm_json()` with fallback support
 - Integration with indexing pipeline for summary generation (`generate_node_summary`, `generate_node_summary_safe`, `update_node_summary`)
+- Integration with chat service for per-call usage measurement
 - Test endpoint `/api/v1/index/validate-summary` for validation testing
 - Comprehensive test suite (18 tests) for validation models and utilities
 
@@ -52,10 +66,6 @@ Partial code published for continued development. Known issues: STATUS.md.
 ## 1.0.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
-
-All notable changes to this project will be documented in this file.
-
-## [1.0.0] - 2024-10-22
 
 ### Added
 - FastAPI backend with REST API for documents, indexing, and chat
@@ -77,3 +87,5 @@ All notable changes to this project will be documented in this file.
 - Non-root Docker users
 - HttpOnly cookie-ready auth structure
 - Environment-based secrets (no hardcoded credentials)
+
+All notable changes to this project will be documented in this file.
