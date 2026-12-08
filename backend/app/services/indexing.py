@@ -334,6 +334,16 @@ async def generate_node_summary_safe(
     Returns:
         Validated NodeSummaryOutput model (or fallback)
     """
+    # Handle None or non-string llm_response gracefully
+    if not llm_response or not isinstance(llm_response, str):
+        content_summary = node_content.strip() if node_content else ""
+        fallback = NodeSummaryOutput(
+            summary=content_summary[:500] if content_summary else "...",
+            key_points=[],
+            confidence=0.3,
+        )
+        return fallback
+
     # Create a basic fallback summary from content
     # Strip whitespace to ensure the summary passes validation
     content_summary = node_content.strip() if node_content else ""

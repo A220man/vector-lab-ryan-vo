@@ -1,8 +1,18 @@
 # Changelog
 
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.10.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### Fixed
+- `generate_node_summary_safe` handles `None` or non-string `llm_response` gracefully, returning fallback instead of crashing with `TypeError`
+
+### Added
+- Edge case protection for LLM response validation in indexing pipeline
 
 ## 1.9.1 — work-in-progress checkpoint
 
