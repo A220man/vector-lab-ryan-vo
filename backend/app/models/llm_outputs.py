@@ -32,6 +32,8 @@ class NodeSummaryOutput(BaseModel):
             v = [item for item in v if item is not None]
         else:
             v = [v] if v else []
+        # Ensure all items are strings before stripping
+        v = [str(item) if not isinstance(item, str) else item for item in v]
         seen = set()
         result = []
         for point in v:

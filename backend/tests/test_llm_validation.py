@@ -266,3 +266,20 @@ class TestNonObjectJsonRejected:
     def test_safe_parse_array_without_fallback_raises_value_error(self):
         with pytest.raises(ValueError):
             safe_parse_llm_json('[1, 2, 3]', NodeSummaryOutput)
+
+
+class TestKeyPointsMixedTypes:
+    """Tests for key_points with mixed type items."""
+
+    def test_non_string_key_points_converted(self):
+        """Test that non-string key_points items are converted to strings."""
+        data = {"summary": "Test", "key_points": [1, "Point 1", None, "Point 2"]}
+        model = NodeSummaryOutput(**data)
+        assert model.key_points == ["1", "Point 1", "Point 2"]
+
+    def test_integer_key_points(self):
+        """Test that integer key_points work."""
+        data = {"summary": "Test", "key_points": [42]}
+        model = NodeSummaryOutput(**data)
+        assert model.key_points == ["42"]
+
