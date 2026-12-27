@@ -147,6 +147,33 @@ class TestAddPageOffsetToTocJson:
 
 
 
+
+    def test_float_page_value(self):
+        """Test handling of float page values with rounding."""
+        toc = [
+            {"title": "Chapter 1", "page": 1.5},
+            {"title": "Chapter 2", "page": 3.7},
+        ]
+        result = add_page_offset_to_toc_json(toc, 10)
+        
+        # page 1.5 rounds to 2, + 10 = 12
+        assert result[0]["page"] == 12
+        # page 3.7 rounds to 4, + 10 = 14
+        assert result[1]["page"] == 14
+
+    def test_float_page_value(self):
+        """Test handling of float page values with rounding."""
+        toc = [
+            {"title": "Chapter 1", "page": 1.5},
+            {"title": "Chapter 2", "page": 3.7},
+        ]
+        result = add_page_offset_to_toc_json(toc, 10)
+        
+        # page 1.5 rounds to 2, + 10 = 12
+        assert result[0]["page"] == 12
+        # page 3.7 rounds to 4, + 10 = 14
+        assert result[1]["page"] == 14
+
     def test_zero_page_with_offset(self):
         """Test page=0 with non-zero offset."""
         toc = [{"title": "Chapter 1", "page": 0}]

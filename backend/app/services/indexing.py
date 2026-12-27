@@ -30,7 +30,11 @@ def add_page_offset_to_toc_json(toc: List[Dict[str, Any]], page_offset: int = 0)
         page = entry.get("page")
         if page is not None:
             try:
-                new_entry["page"] = int(page) + page_offset
+                # Handle float page values by rounding to preserve accuracy
+                if isinstance(page, float):
+                    new_entry["page"] = round(page) + page_offset
+                else:
+                    new_entry["page"] = int(page) + page_offset
             except (ValueError, TypeError):
                 # If page is not convertible to int, leave as-is
                 new_entry["page"] = page

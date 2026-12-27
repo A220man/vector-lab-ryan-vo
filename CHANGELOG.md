@@ -1,7 +1,14 @@
 # Changelog
 
+## 1.13.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.12.0 — work-in-progress checkpoint
 
+### Improved
+- Enhanced `add_page_offset_to_toc_json` in `backend/app/services/indexing.py` to handle float page values by rounding instead of truncating
+- Added `test_float_page_value` to `backend/tests/test_toc_page_offset.py` covering float page value handling with rounding
 Partial code published for continued development. Known issues: STATUS.md.
 
 ## 1.11.0 — work-in-progress checkpoint
